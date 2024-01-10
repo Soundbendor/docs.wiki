@@ -35,8 +35,7 @@ Windows does not ship with `ssh-copy-id` by default. It is as this point I would
 3. Connect to `access` with `ssh {ONID}@access.engr.oregonstate.edu`, providing password and Duo authorization
 4. Open `~/.ssh/authorized_keys` in your prefered editor (e.g. `nano`, `vi`, `emacs`)
 5. Paste your copied public key into the authorized keys file.
-6. Save the file (`:x` for `vi`/vim)
-
+6. Save the file (`:x` for `vi`/vim) 
 7: Disconnect from your SSH connection and verify that new connections don't require a password or Duo authorization. 
 
 
