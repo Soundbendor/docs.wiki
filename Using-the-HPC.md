@@ -6,6 +6,7 @@
 In order to use OSU's High-Performance Compute Cluster (HPC), you first need the appropriate permissions added to your engineering account. 
 
 If you do not yet have an engineering account with OSU, please register for one: https://teach.engr.oregonstate.edu. 
+
 A tutorial for creating TEACH accounts can be found here: https://it.engineering.oregonstate.edu/get-engr-account
 
 # Logging in
