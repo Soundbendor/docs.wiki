@@ -27,7 +27,17 @@ To add SSH keys, you will first need to generate an SSH key (or use an existing 
 
 After this, you will want to add your host's new SSH public key to the target server. For Linux and macOS, the process is relatively simple:
 
-Use `ssh-copy-id -i ~/.ssh/id_ed25519.pub {ONID}@access.engr.oregonstate.edu`. The specific host we copy our SSH key to does not matter, as the engineering filespace is shared via `nfs` across all engineering-managed nodes. So, copying to `access` will enable passwordless login to `submit` and more. You will be prompted for your ONID password, as well as for Duo authentication. After this, test your new SSH key with `ssh {ONID}@access.engr.oregonstate.edu`. You should automatically connect to `access` without requiring a password or Duo propmt.
+Use `ssh-copy-id -i ~/.ssh/id_ed25519.pub {ONID}@access.engr.oregonstate.edu`. The specific host we copy our SSH key to does not matter, as the engineering filespace is shared via `nfs` across all engineering-managed nodes. So, copying to `access` will enable passwordless login to `submit` and more. You will be prompted for your ONID password, as well as for Duo authentication. After this, test your new SSH key with `ssh {ONID}@access.engr.oregonstate.edu`. You should automatically connect to `access` without requiring a password or Duo prompt.
+
+Windows does not ship with `ssh-copy-id` by default. It is as this point I would encourage the user to look into using [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) for their development workflow. However, without using `ssh-copy-id` the following is the most straightforward way to copy an SSH key.
+1. `cat ~/.ssh/id_ed25519.pub`
+2. Take the resulting public key and copy it to your system clipboard
+3. Connect to `access` with `ssh {ONID}@access.engr.oregonstate.edu`, providing password and Duo authorization
+4. Open `~/.ssh/authorized_keys` in your prefered editor (e.g. `nano`, `vi`, `emacs`)
+5. Paste your copied public key into the authorized keys file.
+6. Save the file (`:x` for `vi`/vim)
+7: Disconnect from your SSH connection and verify that new connections don't require a password or Duo authorization. 
+
 
 ## Connecting Outside of Campus
 
