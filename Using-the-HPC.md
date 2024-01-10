@@ -9,6 +9,8 @@ If you do not yet have an engineering account with OSU, please register for one:
 
 A tutorial for creating TEACH accounts can be found here: https://it.engineering.oregonstate.edu/get-engr-account
 
+After creating an engineering account, you will need to enable HPC access. From TEACH, under Account Tools, select High Performance Computing (HPC). If your HPC account is not already enabled, click Create to add HPC permissions to your account.  
+
 # Logging in
 
 The HPC is configured with three `submit` nodes, which allow HPC users to run interactive sessions and dispatch jobs to one or more compute nodes without directly connecting to each specific node. To access HPC resources, first you will need to create an SSH connection to one of these `submit` nodes. You will connect to one of the following hosts:
@@ -29,3 +31,9 @@ On login, you will be prompted for your ONID password. This will be required for
 
 # Resources
 - HPC Manager Rob Yelle hosts frequent [Intro to HPC training sessions](https://outlook.office365.com/owa/calendar/HPCworkshop@OregonStateUniversity.onmicrosoft.com/bookings/s/U-N8PbNjJEKGOBurPBr_SQ2), which are mandatory.
+- An explanation of Slurm: https://slurm.schedmd.com/quickstart.html
+- OSU's HPC Onboarding: https://it.engineering.oregonstate.edu/hpc
+- OSU's Slurm how-to: https://it.engineering.oregonstate.edu/hpc/slurm-howto
+- Hardware available on the HPC: https://it.engineering.oregonstate.edu/hpc/about-cluster
+
+
