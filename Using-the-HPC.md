@@ -16,9 +16,10 @@ The HPC is configured with three `submit` nodes, which allow HPC users to run in
 - `submit-b.hpc.engr.oregonstate.edu`
 - `submit-c.hpc.engr.oregonstate.edu`
 
-To connect to one of these nodes, simply run `ssh submit-{a, b, c}.hpc.engr.oregonstate.edu`.
+To connect to one of these nodes, simply run `ssh {ONID}@submit-{a, b, c}.hpc.engr.oregonstate.edu`. where your ONID is the username assigned to your email (e.g. for Aidan Beery, email would be beerya@oregonstate.edu, ONID would be `beerya`). Note that this connection will only work if you are on campus and connected to OSU's network (either wired or via `eduroam`). If you are off-campus, see Connecting Outside of Campus. 
 
 ## Adding SSH Keys
+On login, you will be prompted for your ONID password. This will be required for every SSH connection you make. which can be very tedious. To eliminate the need for password entry and streamline the logon process, you can set up SSH keys between your client and OSU's servers. These SSH keys will work for any server managed by the College of Engineering (`flip`, `pelican`, `babylon`, `submit`, `os1`, etc.)
 
 ## Connecting Outside of Campus
 
