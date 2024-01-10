@@ -5,5 +5,25 @@
 ## Requesting Account Access
 In order to use OSU's High-Performance Compute Cluster (HPC), you first need the appropriate permissions added to your engineering account. 
 
+If you do not yet have an engineering account with OSU, please register for one: https://teach.engr.oregonstate.edu. 
+A tutorial for creating TEACH accounts can be found here: https://it.engineering.oregonstate.edu/get-engr-account
+
+# Logging in
+
+The HPC is configured with three `submit` nodes, which allow HPC users to run interactive sessions and dispatch jobs to one or more compute nodes without directly connecting to each specific node. To access HPC resources, first you will need to create an SSH connection to one of these `submit` nodes. You will connect to one of the following hosts:
+- `submit-a.hpc.engr.oregonstate.edu`
+- `submit-b.hpc.engr.oregonstate.edu`
+- `submit-c.hpc.engr.oregonstate.edu`
+
+To connect to one of these nodes, simply run `ssh submit-{a, b, c}.hpc.engr.oregonstate.edu`.
+
+## Adding SSH Keys
+
+## Connecting Outside of Campus
+
+### Option 1: VPN
+
+### Option 2: ProxyJump
+
 # Resources
 - HPC Manager Rob Yelle hosts frequent [Intro to HPC training sessions](https://outlook.office365.com/owa/calendar/HPCworkshop@OregonStateUniversity.onmicrosoft.com/bookings/s/U-N8PbNjJEKGOBurPBr_SQ2), which are mandatory.
