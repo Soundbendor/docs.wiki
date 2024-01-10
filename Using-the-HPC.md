@@ -23,6 +23,12 @@ To connect to one of these nodes, simply run `ssh {ONID}@submit-{a, b, c}.hpc.en
 ## Adding SSH Keys
 On login, you will be prompted for your ONID password. This will be required for every SSH connection you make. which can be very tedious. To eliminate the need for password entry and streamline the logon process, you can set up SSH keys between your client and OSU's servers. These SSH keys will work for any server managed by the College of Engineering (`flip`, `pelican`, `babylon`, `submit`, `os1`, etc.)
 
+To add SSH keys, you will first need to generate an SSH key (or use an existing one). We assume for this tutorial you have never created an SSH key before. To do so, on Windows 10 or later, macOS, or Linux, run `ssh-keygen -t ed25519`. We recommend saving the key in the default location, which will be `/home/{USERNAME}/.ssh/id_ed25519` for macOS and Linux users, and `c:\Users\{USERNAME}\.ssh\id_ed25519` for Windows users. A SSH key passphrase is optional, but can improve security for sensitive applications. 
+
+After this, you will want to add your host's new SSH public key to the target server. For Linux and macOS, the process is relatively simple:
+
+Use `ssh-copy-id -i ~/.ssh/id_ed25519.pub {ONID}@access.engr.oregonstate.edu`. The specific host we copy our SSH key to does not matter, as the engineering filespace is shared via `nfs` across all engineering-managed nodes. So, copying to `access` will enable passwordless login to `submit` and more. You will be prompted for your ONID password, as well as for Duo authentication. After this, test your new SSH key with `ssh {ONID}@access.engr.oregonstate.edu`. You should automatically connect to `access` without requiring a password or Duo propmt.
+
 ## Connecting Outside of Campus
 
 ### Option 1: VPN
@@ -35,5 +41,6 @@ On login, you will be prompted for your ONID password. This will be required for
 - OSU's HPC Onboarding: https://it.engineering.oregonstate.edu/hpc
 - OSU's Slurm how-to: https://it.engineering.oregonstate.edu/hpc/slurm-howto
 - Hardware available on the HPC: https://it.engineering.oregonstate.edu/hpc/about-cluster
+- Github guide to SSH keys: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
 
