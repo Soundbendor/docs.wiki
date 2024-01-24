@@ -79,6 +79,16 @@ Host hpc
 
 After configuring your SSH config, you can connect to `submit-b` simply with `ssh hpc`
 
+# Getting Started with Slurm
+
+Slurm is a workload management system. It allows us to share nodes between students and departments. 
+
+## Checking Node Availability & Info
+
+## Starting an Interactive Session
+
+## Submitting a Job with sbatch
+
 
 
 # Resources
