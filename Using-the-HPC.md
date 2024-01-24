@@ -41,9 +41,45 @@ Windows does not ship with `ssh-copy-id` by default. It is as this point I would
 
 ## Connecting Outside of Campus
 
+For security reasons, OSU's HPC is only accessible from devices within OSU's network. However, if you are working from home or operating remotely, there are procedures to follow to connect your device to a publicly accessible gateway hosted on OSU's network first, and then connect to the HPC via this proxy. 
+
 ### Option 1: VPN
 
+The most commonly supported way remotely connecting to OSU's subnet is to use the OSU VPN. Please see the following article for a step-by-step guide on installing the Cisco AnyConnect VPN client and authenticating your device with OSU's VPN server: https://oregonstate.teamdynamix.com/TDClient/1935/Portal/KB/ArticleDet?ID=51154 
+
 ### Option 2: ProxyJump
+
+Though it is the most common method to route your device's traffic through OSU's network, **using the VPN is not the recommended method for connecting to the HPC remotely**. We strongly encourage lab members to set up a SSH ProxyJump in order to connect to the VPN, as the VPN can cause issues with:
+
+- Local web development (when hosting a web server on your LAN) 
+- Local embedded/on-device development (when connected to a device on your LAN)
+- Third-party Linux package repositories (which can sometimes be blocked by OSU's firewall) 
+
+As well as increase overall resource utilization on your device. OSU EECS maintains multiple servers with permissive firewalls, allowing students to connect to EECS compute resources without needing to be on OSU's subnet. In principle, we can connect our remote client to one of these access nodes, and then from that server, SSH to a restricted node inside OSU's network, such as the HPC `submit` nodes. To connect this way, use the following command:
+
+```ssh -J {ONID}@access.engr.oregonstate.edu {ONID}@submit-[a, b, c].hpc.engr.oregonstate.edu```
+
+The `-J` option for `ssh` "jumps" our connection to `submit` by using `access` as a proxy. Since `access` is accessible by devices not on OSU's subnet, we indirectly connect to the HPC without the use of a VPN.
+
+To simplify SSH-based workflows, it is advised to set up a ssh config (`~/.ssh.config`). Here is an example ssh config entry for the HPC. 
+
+```
+Host flip
+    Hostname flip.engr.oregonstate.edu
+    User {ONID}
+    LogLevel error
+    Port 22 
+
+Host hpc
+    Hostname submit-u.hpc.engr.oregonstate.edu
+    User {ONID}
+    LogLevel error
+    Port 22
+```
+
+After configuring your SSH config, you can connect to `submit-b` simply with `ssh hpc`
+
+
 
 # Resources
 - HPC Manager Rob Yelle hosts frequent [Intro to HPC training sessions](https://outlook.office365.com/owa/calendar/HPCworkshop@OregonStateUniversity.onmicrosoft.com/bookings/s/U-N8PbNjJEKGOBurPBr_SQ2), which are mandatory.
