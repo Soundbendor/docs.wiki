@@ -21,7 +21,7 @@ The HPC is configured with three `submit` nodes, which allow HPC users to run in
 To connect to one of these nodes, simply run `ssh {ONID}@submit-{a, b, c}.hpc.engr.oregonstate.edu`. where your ONID is the username assigned to your email (e.g. for Aidan Beery, email would be beerya@oregonstate.edu, ONID would be `beerya`). Note that this connection will only work if you are on campus and connected to OSU's network (either wired or via `eduroam`). If you are off-campus, see Connecting Outside of Campus. 
 
 ## Adding SSH Keys
-On login, you will be prompted for your ONID password. This will be required for every SSH connection you make. which can be very tedious. To eliminate the need for password entry and streamline the logon process, you can set up SSH keys between your client and OSU's servers. These SSH keys will work for any server managed by the College of Engineering (`flip`, `pelican`, `babylon`, `submit`, `os1`, etc.)
+On login, you will be prompted for your ONID password and for Duo authentication. This will be required for every SSH connection you make. which can be very tedious. To eliminate the need for password entry and streamline the logon process, you can set up SSH keys between your client and OSU's servers. These SSH keys will work for any server managed by the College of Engineering (`flip`, `pelican`, `babylon`, `submit`, `os1`, etc.)
 
 To add SSH keys, you will first need to generate an SSH key (or use an existing one). We assume for this tutorial you have never created an SSH key before. To do so, on Windows 10 or later, macOS, or Linux, run `ssh-keygen -t ed25519`. We recommend saving the key in the default location, which will be `/home/{USERNAME}/.ssh/id_ed25519` for macOS and Linux users, and `c:\Users\{USERNAME}\.ssh\id_ed25519` for Windows users. A SSH key passphrase is optional, but can improve security for sensitive applications. 
 
@@ -99,7 +99,7 @@ cn-m-2
 - GPU: 2x Nvidia Quadro RTX 6000, 24GB VRAM
 - RAM: 192GB
 
-In addition, OSU research students have access to the `dgx` nodes. Nvidia's DGX servers are nodes designed specifically with AI/ML workloads in mind, and feature very powerful GPU configurations with very large pools of VRAM for storing and computing large datasets or models. 
+In addition, OSU research students have access to the `dgx` nodes. Nvidia's DGX servers are nodes designed specifically with AI/ML workloads in mind, and feature very powerful GPU configurations with very large pools of VRAM for storing and computing large datasets or models. Each user account can issue a job onto the `dgx` cluster using a maximum of 4 V100 GPUs.  
 
 As of 01/29/2024, `submit` nodes, `cn-m-1`, and `cn-m-2` are running CentOS Linux 7.9. In the future, these will be upgraded to Rocky Linux 9 to match the current images deployed on `flip` and other student-facing OSU EECS compute resources. 
 
@@ -107,13 +107,49 @@ You can find more information on OSU's HPC performance capabilities here: [https
 
 ## Checking Node Availability & Info
 
-Before scheduling a job, it is often useful to know what the current status of your selected nodes so you can select nodes with lower utilization. 
+Before scheduling a job, it is often useful to know the current status of your selected nodes so you can select nodes with lower utilization. 
 
 To see what jobs are currently running on our lab's partition, use `squeue -p soundbendor`. `squeue` lists all active jobs in a given partition. A partition is a group of nodes in the cluster with specific properties or permissions. `soundbendor` is the partition consisting of the nodes `cn-m-1` and `cn-m-2`. Only members of Soundbendor Lab have access to these nodes. Other partitions include `dgx-2` and `dgxh`
 
-![](https://imgur.com/a/RC3KjOQ)
+Sample output of `squeue -p soundbendor`
+
+![](https://i.imgur.com/3BpahKp.png)
+
+If you would like to know how saturated an individual node or partition is, you can use `nodestat`. This will tell you information about the total number of CPUs, GPUs, and RAM a node (or group of nodes) has, as well as how many of those are currently in use. This can be particularly useful when one is trying to use the DGX nodes, as these are frequently under heavy utilization and it is desirable to select the node in the `dgx2` partition with the least number of GPUs available. 
+
+Sample output of `nodestat dgx2`
+
+![](https://i.imgur.com/yF8rgs3.png)
+
+For more information about retrieving the status of a given node or partition, see here: https://slurm.schedmd.com/sinfo.html
 
 ## Starting an Interactive Session
+
+If you would like to interact with a terminal on a node, in order to run, test, and monitor a given process, this can be accomplished by creating an interactive session. Slurm defines an interactive session as a job with a tty. Functionally, for the user, this emulates a process similar to making an ssh connection to a specified compute resource or node. The advantage of using interactive sessions over direct ssh connections (besides security) are that it allows each interactive session to only be allocated a fixed number of resources, allowing multiple concurrent jobs to be managed by a given node. 
+
+To create an interactive session, we use the following command: 
+
+```srun -w {NODE_NAME} -p {PARTITION} -A {ACCOUNT} -t {TIMESTAMP} -c {NUM_CORE} --mem={RAM} --gres=gpu{NUM_GPU} --pty {SHELL}```
+- `-w` : Specify which node(s) you would like to run your session on. For example, `cn-m-1`.
+- `-p` : Partition name. Common partitions you will use: 
+    - `soundbendor` : For accessing `cn-m-1` and `cn-m-2`
+    - `dgx2` : For GPU-intensive workloads
+    - `dgxh` : Experimental as of 01/29/2024. Equipped with significantly more powerful H100 GPUs. 
+- `-A` : Account or user group.
+    - For the `soundbendor` partition, this is `soundbendor`
+    - For `dgx2`, this is `eecs`. 
+    - You may be added to new accounts for specific courses, these accounts may have restrictions which vary from the default `eecs` user group. 
+- `-t` : Specify the time for which your interactive session should stay alive. Optional. Maximum allowable time on `cn-m-1` is `3-00:00:00` (72hrs).
+- `-c` : Specify the number of cores you would like your job to have. Optional. Default is 1 core.
+- `--mem` : Specify the amount of RAM you would like to provision for your job. Optional. For example, `--mem=40G`
+- `--gres=gpu` : Specify the number of GPUs you would like to request on your node. Optional. Default is 0. 
+    - `dgx2` limits provisioning to 4 GPUs per user.
+- `--pty` : Specify your preferred shell. For most users, this is `bash`. 
+
+
+
+
+To get more information about creating interactive sessions, see here: https://slurm.schedmd.com/srun.html
 
 ## Submitting a Job with sbatch
 
@@ -122,7 +158,7 @@ To see what jobs are currently running on our lab's partition, use `squeue -p so
 - Disk Space Management 
 `/nfs/guille/eecs_research/soundbendor`
 
-- Installing Miniconda to the Lab Space
+- Installing Miniconda to the Lab Filespace
 
 
 
@@ -138,6 +174,8 @@ If you are unable to use the `slurm` binary,
 # Resources
 - HPC Manager Rob Yelle hosts frequent [Intro to HPC training sessions](https://outlook.office365.com/owa/calendar/HPCworkshop@OregonStateUniversity.onmicrosoft.com/bookings/s/U-N8PbNjJEKGOBurPBr_SQ2), which are mandatory.
 - An explanation of Slurm: https://slurm.schedmd.com/quickstart.html
+- Slurm Docs: `sinfo`: https://slurm.schedmd.com/sinfo.html
+- Slurm Docs: `srun`: https://slurm.schedmd.com/srun.html
 - OSU's HPC Onboarding: https://it.engineering.oregonstate.edu/hpc
 - OSU's Slurm how-to: https://it.engineering.oregonstate.edu/hpc/slurm-howto
 - Hardware available on the HPC: https://it.engineering.oregonstate.edu/hpc/about-cluster
