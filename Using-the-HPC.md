@@ -146,12 +146,52 @@ To create an interactive session, we use the following command:
     - `dgx2` limits provisioning to 4 GPUs per user.
 - `--pty` : Specify your preferred shell. For most users, this is `bash`. 
 
-
-
-
 To get more information about creating interactive sessions, see here: https://slurm.schedmd.com/srun.html
 
 ## Submitting a Job with sbatch
+
+Interactive sessions provide a familiar terminal interface to interact with nodes on the HPC, but they also only persist for the duration of your ssh connection with the submit node. For many ML experiments, you may need to train a model for multiple days, in which time you may want to use your terminal for other tasks. Furthermore, it is challenging to manage multiple interactive sessions at a time, which limits one's ability to run multiple experiments simultaneously. 
+
+To address this, it is preferable to use `sbatch` to schedule jobs to run in the background. `sbatch` files are used to specify the parameters of a job (e.g. what nodes, resources, and account details to use for your job) and allow a job to join a queue. Once the requested resources are available, your job will be executed on the requested node(s), and the details of your program will be stored in a log file in the directory from which you execute your sbatch command. 
+
+Sbatch files are shell scripts. Conventionally, they are named with `.sbatch` extensions. The parameters for an sbatch file are similar to the command line flags for an `srun` command.
+
+An example sbatch file, for running a Python program on `cn-m-1` with 1 GPU
+
+```
+#!/bin/bash
+#SBATCH -w cn-m-1
+#SBATCH -p soundbendor
+#SBATCH -A soundbendor
+#SBATCH --job-name=<COOL_RESEARCH_NAME>
+#SBATCH -t 3-00:00:00
+#SBATCH -c 4
+#SBATCH --mem=40G
+#SBATCH --gres=gpu:1
+#SBATCH --export=ALL
+
+source <MY_CONDA_INSTALL>/bin/activate
+source activate <CONDA_ENV_NAME>
+python3 <MY_COOL_RESEARCH_PROJECT>
+```
+
+Sbatch files begin with a series of sbatch directives, which define the parameters of our job's execution. Here, we will follow the parameter standards described in Starting an Interactive Session. 
+
+Once the desired execution parameters for the job have been specified, the execution context will then enter the environment in which the program code will run. From this point, any arbitrary bash command can be executed to prepare your experiment. As demonstrated above, we activate our package manager, Conda. Conda is typically installed to your user directory (`/nfs/stak/users/{ONID}/miniconda`) or, if you follow the steps in Configuring your Development Environment, your user directory in the Soundbendor filespace (`/nfs/guille/eecs_research/soundbendor/{ONID}`).
+
+> `source <MY_CONDA_INSTALL>/bin/activate`
+
+Because our sbatch job does not run in the same environment as our user's shell, we need to forward our environment variables to the job (done using `#SBATCH --export=ALL`) and we must set up and configure out Conda installation (which is typically handled by our user's `.bashrc` when launching a new user login shell or an interactive session launched with `srun`).
+
+> `source activate <CONDA_ENV_NAME>`
+
+After initializing Conda, you will want to activate the Conda environment associated with your experiment, so that your source code has access to its prerequisite dependencies. 
+
+> `python3 <MY_COOL_RESEARCH_PROJECT>`
+
+This is the command to run your source code. Here, you should add any command line arguments or other parameters necessary to your experiment. The exact parameters and environmental setup for your experiment will depend on your specific setup and requirements. 
+
+For more information about using `sbatch`, see the following guide: https://slurm.schedmd.com/sbatch.html
 
 # Configuring Your Development Environment
 
@@ -159,6 +199,8 @@ To get more information about creating interactive sessions, see here: https://s
 `/nfs/guille/eecs_research/soundbendor`
 
 - Installing Miniconda to the Lab Filespace
+
+- Using Conda Environments for Package Management
 
 
 
@@ -176,6 +218,7 @@ If you are unable to use the `slurm` binary,
 - An explanation of Slurm: https://slurm.schedmd.com/quickstart.html
 - Slurm Docs: `sinfo`: https://slurm.schedmd.com/sinfo.html
 - Slurm Docs: `srun`: https://slurm.schedmd.com/srun.html
+- Slurm Docs: `sbatch`: https://slurm.schedmd.com/sbatch.html
 - OSU's HPC Onboarding: https://it.engineering.oregonstate.edu/hpc
 - OSU's Slurm how-to: https://it.engineering.oregonstate.edu/hpc/slurm-howto
 - Hardware available on the HPC: https://it.engineering.oregonstate.edu/hpc/about-cluster
