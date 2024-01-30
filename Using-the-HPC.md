@@ -99,11 +99,39 @@ cn-m-2
 - GPU: 2x Nvidia Quadro RTX 6000, 24GB VRAM
 - RAM: 192GB
 
+In addition, OSU research students have access to the `dgx` nodes. Nvidia's DGX servers are nodes designed specifically with AI/ML workloads in mind, and feature very powerful GPU configurations with very large pools of VRAM for storing and computing large datasets or models. 
+
+As of 01/29/2024, `submit` nodes, `cn-m-1`, and `cn-m-2` are running CentOS Linux 7.9. In the future, these will be upgraded to Rocky Linux 9 to match the current images deployed on `flip` and other student-facing OSU EECS compute resources. 
+
+You can find more information on OSU's HPC performance capabilities here: [https://it.engineering.oregonstate.edu/hpc/about-cluster](https://it.engineering.oregonstate.edu/hpc/about-cluster)
+
 ## Checking Node Availability & Info
+
+Before scheduling a job, it is often useful to know what the current status of your selected nodes so you can select nodes with lower utilization. 
+
+To see what jobs are currently running on our lab's partition, use `squeue -p soundbendor`. `squeue` lists all active jobs in a given partition. A partition is a group of nodes in the cluster with specific properties or permissions. `soundbendor` is the partition consisting of the nodes `cn-m-1` and `cn-m-2`. Only members of Soundbendor Lab have access to these nodes. Other partitions include `dgx-2` and `dgxh`
+
+![](https://imgur.com/a/RC3KjOQ)
 
 ## Starting an Interactive Session
 
 ## Submitting a Job with sbatch
+
+# Configuring Your Development Environment
+
+- Disk Space Management 
+`/nfs/guille/eecs_research/soundbendor`
+
+- Installing Miniconda to the Lab Space
+
+
+
+# Troubleshooting
+### Command Not Found: `slurm`
+If you are unable to use the `slurm` binary, 
+
+- Verify that you are connected to one of the `submit` nodes.
+- Load the `slurm` module using `module load slurm`. 
 
 
 
