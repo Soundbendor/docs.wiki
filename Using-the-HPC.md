@@ -195,13 +195,56 @@ For more information about using `sbatch`, see the following guide: https://slur
 
 # [IN PROGRES] Configuring Your Development Environment
 
-- Disk Space Management 
-`/nfs/guille/eecs_research/soundbendor`
+Setting up a remote development environment can vary from using a local machine for both writing and running your experiments. Because this system is not managed by you, you must consider a workflow for deploying and managing both source code and environments on the HPC. A few options are available:
 
-- Installing Miniconda to the Lab Filespace
+- Develop remotely using the VSCode SSH Extension [Not Recommended] 
+    - The VSCode SSH extension is unreliable, and the VSCode Server which runs remotely on the HPC is prone to leaving zombie processes running in your user account, requiring occasional force-kills of all of your user processes via the [TEACH](https://teach.engr.oregonstate.edu/teach.php?type=want_auth) interface. 
+- Develop remotely using a terminal-native editor (e.g. vim, emacs)
+    - Recommended for those with experience with vim or emacs, or those willing to learn.
+- Develop locally using your preferred editor and push your code to the HPC for deployment. 
+    - This option affords the most flexibility, however it will require you maintain all of your projects in a Github repository and deploy your environments to the server after building them locally (which can be accomplished using `environment.yml` files in Conda). 
 
-- Using Conda Environments for Package Management
+## Disk Space Management
 
+Your user directory is shared across all EECS servers via the `nfs` file share. This means that any files you upload to, for example, `flip` will also be visible in `submit-c` and `cn-m-1`. The directory associated with your user account, `/nfs/stak/{ONID}` is limited to 15gb of file storage. For many of the tasks you will encounter in your ML workflow, such as building experiments with large numbers of external libraries, working with tensor processing frameworks such as Pytorch or TensorFlow, or storing datasets on the HPC, this userspace storage restriction will not be adequate.
+
+In order to circumvent this issue, Soundbendor Lab maintains a storage share on the compute cluster which is specific to our lab. This file directory can be found in `/nfs/guille/eecs_research/soundbendor`. In this directory, there are many folders used for collaborative projects, dataset storage, archives of previous students' source code, and other lab assets. We recommend creating a new folder for your uses, which you should label using your ONID/Unix account name. In this directory, we advise you host all large binaries, datasets specific to your research, experiment source code, and results. 
+
+## Conda and Alternatives
+
+Conda is a package management tool commonly used for data science and machine learning workflows in Python. Unlike Python's default package manager, `pip`, Conda allows you to create project-specific environments, eliminating conflicting requirements caused by global package installations and increasing portability by conveinently tracking dependency versions in a central location per project. 
+
+### Installing to the HPC
+
+It is recommended that you install Miniconda, a slim version of Conda, to reduce overhead from the installation of unnecesscary packages. The following installation procedure will automatically install Miniconda3 to your ONID directory in the Soundbendor file storage. Failing to install Miniconda to the Soundbendor directory will eventually result in exceeding the space requirements imposed on your personal user directory, as Conda environments can often be multiple gigabytes per project. 
+
+```
+mkdir -p /nfs/guille/eecs_research/soundbendor/{ONID}/miniconda3
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /nfs/guille/eecs_research/soundbendor/{ONID}/miniconda3/miniconda.sh
+bash /nfs/guille/eecs_research/soundbendor/{ONID}/miniconda3/miniconda.sh -b -u -p /nfs/guille/eecs_research/soundbendor/{ONID}/miniconda
+rm -rf /nfs/guille/eecs_research/soundbendor/{ONID}/miniconda3/miniconda.sh
+```
+
+A few basic Conda commands:
+
+- `conda create --name {COOL_PROJECT_NAME} python=3.10` : Creates a new Conda environment using Python 3.10
+- `conda activate {COOL_PROJECT_NAME}` : Activate your recently created environment
+- `conda install {PACKAGE_NAME}` : Install a new package to your local environment
+- `conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia` : Install the current Pytorch dependencies to your environment
+- `conda env export --from-history>environment.yml` : Export a cross-platform list of dependencies from your currently activated Conda environment and save them to an `environment.yml` file
+- `conda env create -n {COOL_PROJECT_NAME} --file environment.yml` : Create a new environment using the `environment.yml` file exported from a previously created Conda environment
+
+### Exporting Conda Environments
+
+While working with Conda, you will find situations where you want to maintain an identical environment on your local development environment and on the HPC. To do this, we recommend adding an `environment.yml` file to your Github-tracked project repository which lists all of the dependencies required for your project. Even if you are executing all of your experiments on the HPC, it is very beneficial to keep a live Conda environment on your local development machine for linting and type checking with various Python development tools. 
+
+To export your current environment, use `conda env export --from-history>environment.yml`. This will take all of the dependencies your current project requires and store them in a yml file. From your development machine, you can then commit this environment file to version control. 
+
+On the HPC, pull your updated source code, including the `environment.yml` file. From there, ensuring you have no other Conda environments active at the time, run `conda env create -n {COOL_PROJECT_NAME} --file environment.yml`. This will rebuild your project environment on the HPC. 
+
+### Advanced: Mambaforge
+
+Conda is a powerful package management tool, but it is limited by a slow, single-threaded dependency resolution algorithm. [Mamba](https://github.com/mamba-org/mamba) is an improved package manager which uses the same package distribtion channels as Conda, but features much faster dependency resolution and installation. It is recommended for users who are familiar with troubleshooting issues in a remote development environment, as the available documentation for Mamba is less than that of the widely-supported Conda. 
 
 
 # Troubleshooting
@@ -223,5 +266,10 @@ If you are unable to use the `slurm` binary,
 - OSU's Slurm how-to: https://it.engineering.oregonstate.edu/hpc/slurm-howto
 - Hardware available on the HPC: https://it.engineering.oregonstate.edu/hpc/about-cluster
 - Github guide to SSH keys: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+- Conda Cheatsheet: https://docs.conda.io/projects/conda/en/latest/_downloads/843d9e0198f2a193a3484886fa28163c/conda-cheatsheet.pdf
+- Installing Conda: https://conda.io/projects/conda/en/latest/user-guide/install/index.html
+- Mamba, a fast Conda alternative: https://github.com/mamba-org/mamba
+- Mamba documentation: https://mamba.readthedocs.io/en/latest/
+- Managing Conda Environments: https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment
 
 
