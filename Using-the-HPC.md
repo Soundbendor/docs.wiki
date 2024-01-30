@@ -193,7 +193,7 @@ This is the command to run your source code. Here, you should add any command li
 
 For more information about using `sbatch`, see the following guide: https://slurm.schedmd.com/sbatch.html
 
-# Configuring Your Development Environment
+# [IN PROGRES] Configuring Your Development Environment
 
 - Disk Space Management 
 `/nfs/guille/eecs_research/soundbendor`
