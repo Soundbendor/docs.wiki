@@ -81,7 +81,23 @@ After configuring your SSH config, you can connect to `submit-b` simply with `ss
 
 # Getting Started with Slurm
 
-Slurm is a workload management system. It allows us to share nodes between students and departments. 
+Slurm is a workload management and job scheduling system. It allows for compute resources to be shared by a variety of users. Instead of provisioning each user a virtual machine, Slurm uses a job queue system to allow users to dispatch a job to one or many compute nodes within the cluster, and execute that user's job once there is available capacity on the node(s). A user can interact with the HPC via Slurm with either an interactive session (running on a specified node) or by submitting a batch job to run in the background (functionally similar to a detached process). 
+
+## Hardware Specifications. 
+
+Our lab has exclusive ownership over two nodes on OSU's HPC - `cn-m-1` and `cn-m-2` 
+
+cn-m-1
+
+- CPU: 2x Intel Xeon Gold 5222, 4 cores @ 3.10 GHz
+- GPU: 6x Nvidia Tesla T4, 15GB VRAM
+- RAM: 192GB
+
+cn-m-2
+
+- CPU: 2x Intel Xeon Silver 4215, 8 cores @ 2.50 GHz
+- GPU: 2x Nvidia Quadro RTX 6000, 24GB VRAM
+- RAM: 192GB
 
 ## Checking Node Availability & Info
 
