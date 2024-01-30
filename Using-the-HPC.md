@@ -193,7 +193,7 @@ This is the command to run your source code. Here, you should add any command li
 
 For more information about using `sbatch`, see the following guide: https://slurm.schedmd.com/sbatch.html
 
-# [IN PROGRES] Configuring Your Development Environment
+# Configuring Your Development Environment
 
 Setting up a remote development environment can vary from using a local machine for both writing and running your experiments. Because this system is not managed by you, you must consider a workflow for deploying and managing both source code and environments on the HPC. A few options are available:
 
