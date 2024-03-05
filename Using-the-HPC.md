@@ -233,6 +233,7 @@ A few basic Conda commands:
 - `conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia` : Install the current Pytorch dependencies to your environment
 - `conda env export --from-history>environment.yml` : Export a cross-platform list of dependencies from your currently activated Conda environment and save them to an `environment.yml` file
 - `conda env create -n {COOL_PROJECT_NAME} --file environment.yml` : Create a new environment using the `environment.yml` file exported from a previously created Conda environment
+- `conda env list` or `conda --info env`: To see a list of all your Conda environments.
 
 ### Exporting Conda Environments
 
