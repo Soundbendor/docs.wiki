@@ -7,7 +7,39 @@
 ...
 ## Installing Libraries
 ...
+
+## Initialize Neptune
+Firstly, store your project name and api token in a file, you can name it `neptune.ini`.
+```
+[CLIENT_INFO]
+project_id= ** project id **
+api_token= * api token *
+```
+Then in your main python script:
+```python
+import neptune
+import configparser
+# process credentials
+def _process_api_key(f_key: str) -> configparser.ConfigParser:
+    api_key = configparser.ConfigParser()
+    api_key.read(f_key)
+    return api_key
+
+creds = _process_api_key('./neptune.ini')
+
+# create a neptune run
+run = neptune.init_run(
+    project=creds['CLIENT_INFO']['project_id'],
+    api_token=creds['CLIENT_INFO']['api_token']
+)
+```
+
 ## Neptune Callback
-...
+```python
+from neptune_pytorch import NeptuneLogger
+```
+
 ## Adding Images
-...
+```python
+from neptune.types import File
+```
