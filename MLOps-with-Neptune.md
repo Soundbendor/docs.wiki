@@ -13,7 +13,7 @@ Firstly, store your project name and api token in a file, you can name it `neptu
 ```
 [CLIENT_INFO]
 project_id= ** project id **
-api_token= * api token *
+api_token= ** api token **
 ```
 Then in your main python script:
 ```python
