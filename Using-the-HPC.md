@@ -262,8 +262,8 @@ Once this builds, simply install dust from `cargo`.
 To use `dust`, navigate to the directory you would like to measure, and run `dust`. For example, if you wanted to measure the total storage space used in the `soundbendor` partition:
 
 ```
-srun -p soundbendor -A soundbendor -c 4 --mem=40g --pty bash # Initiate a srun session, since dust can not run on the submit node
-cd /nfs/guille/eecs_research/soundbendor # Navigate to your target directory
+srun -p soundbendor -A soundbendor -c 4 --mem=40g --pty bash     # Initiate a srun session, since dust can not run on the submit node
+cd /nfs/guille/eecs_research/soundbendor     # Navigate to your target directory
 dust
 ```
 
