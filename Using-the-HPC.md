@@ -247,6 +247,26 @@ On the HPC, pull your updated source code, including the `environment.yml` file.
 
 Conda is a powerful package management tool, but it is limited by a slow, single-threaded dependency resolution algorithm. [Mamba](https://github.com/mamba-org/mamba) is an improved package manager which uses the same package distribtion channels as Conda, but features much faster dependency resolution and installation. It is recommended for users who are familiar with troubleshooting issues in a remote development environment, as the available documentation for Mamba is less than that of the widely-supported Conda. 
 
+# Using `dust`
+
+[dust](https://github.com/bootandy/dust) is a Rust-based disk management utility. We use `dust` to measure the total used file space on the `soundbendor` partition, in order to identify project with excessive storage use. 
+
+## Installation
+To install `dust`, you must first install the Rust toolchain and `cargo`, Rust's package manager, to your user space. To do this, run the `rustup` command:
+```curl https://sh.rustup.rs -sSf | sh```
+
+Once this builds, simply install dust from `cargo`.
+```cargo install du-dust```
+
+## Use
+To use `dust`, navigate to the directory you would like to measure, and run `dust`. For example, if you wanted to measure the total storage space used in the `soundbendor` partition:
+
+```
+srun -p soundbendor -A soundbendor -c 4 --mem=40g --pty bash # Initiate a srun session, since dust can not run on the submit node
+cd /nfs/guille/eecs_research/soundbendor # Navigate to your target directory
+dust
+```
+
 
 # Troubleshooting
 ### Command Not Found: `slurm`
