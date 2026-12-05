@@ -11,11 +11,19 @@ The lab keeps one shared, checked copy of the papers, datasets and pretrained mo
 These folders are **read-only** for lab members: you can read and copy everything, but you can't change it. That way
 one accidental edit can't silently break everyone else's experiments. To add something, you **file a request** with
 `sb-request`. A steward checks it, files it in the right place with proper metadata, and tells you where it went.
-Most requests are handled within minutes; they wait in a queue if the stewards are offline.
+When you file a request, `sb-request` tells you whether the steward is watching (usually picked up
+within minutes) or whether the request will wait for the next daily run.
+
+**Need it right away?** Add `--now` to any request (paper, dataset or model). It is handled ahead of other requests.
+Please use it only when you're about to read or use the item. It can't speed up a paywalled paper, a large download,
+a gated model, or a human-subjects approval.
+
+**Prefer not to use a command?** For papers, [drop the PDFs into intake](#dropping-pdfs-into-intake).
 
 - [Setup](#setup)
 - [Quick start](#quick-start)
 - [Papers](#papers)
+- [Dropping PDFs into intake](#dropping-pdfs-into-intake)
 - [Datasets](#datasets)
 - [Models](#models)
 - [Checking on a request](#checking-on-a-request)
@@ -62,7 +70,7 @@ If what you ask for is already in the collection, `sb-request` tells you its pat
 ## Papers
 
 ```
-sb-request paper ITEM [ITEM ...] [--project NAME] [--category CAT] [--needed-by DATE] [--note TEXT] [--dry-run]
+sb-request paper ITEM [ITEM ...] [--project NAME] [--category CAT] [--needed-by DATE] [--note TEXT] [--now] [--dry-run]
 ```
 
 Each `ITEM` can be any of these, mixed freely. The type is detected automatically.
@@ -80,9 +88,10 @@ Each `ITEM` can be any of these, mixed freely. The type is detected automaticall
 | Option | Meaning |
 | --- | --- |
 | `--project NAME` | what the papers are for (thesis, repo, course). Recommended: it tells us who uses what. |
-| `--category CAT` | a suggested topic folder: `acoustics`, `education`, `emotion`, `environmental`, `evolutionary`, `health`, `mir`, `ml`, `perception`, `singing`, `speech`, `symbolic`, `synthesis`, `timbre`, `vision`. The steward decides; leave it out if unsure. |
+| `--category CAT` | a suggested topic folder: `acoustics`, `education`, `emotion`, `environmental`, `ethics`, `evolutionary`, `health`, `mir`, `ml`, `perception`, `singing`, `speech`, `symbolic`, `synthesis`, `textbooks`, `timbre`, `vision`. The steward decides; leave it out if unsure. |
 | `--needed-by DATE` | a deadline, e.g. `2027-01-15` |
 | `--note TEXT` | anything the steward should know |
+| `--now` | you need it right away |
 | `--dry-run` | check only |
 
 **Paywalled papers.** The steward fetches papers only from legal open-access sources. If there's no open copy,
@@ -91,13 +100,24 @@ then send the file with `sb-request paper file.pdf`.
 
 **What you get.** Each paper is filed as `library/<category>/<citekey>.pdf` with a matching `.bib`. Keys look like
 `smith2023learning` (first author, year, first word of the title). The library keeps the **published version** of a
-paper rather than a preprint whenever it can. All entries are in `library/library.bib`, and the Soundbendor Zotero
-group mirrors the metadata (one collection per topic). Find a paper's PDF path in the Zotero item's *Extra* field.
+paper rather than a preprint whenever it can. All entries are in `library/library.bib`, and the private Soundbendor
+[Zotero group](Zotero-Best-Practices) holds every filed paper with its PDF (one collection per topic).
 
 ```bash
 sb-request paper arXiv:2306.05284 https://aclanthology.org/2023.acl-long.1.pdf --needed-by 2027-01-10
 sb-request paper ~/thesis/refs.bib --project my-thesis --dry-run
 sb-request paper ~/Downloads/*.pdf --project timbre-thesis --category timbre
+```
+
+## Dropping PDFs into intake
+
+Make a folder named after your ONID and copy PDFs into it. No command or file list is needed. The library steward
+sweeps intake **once a day**; use `sb-request` instead if you're in a hurry or want a status.
+
+```bash
+umask 007
+mkdir -p /nfs/guille/eecs_research/soundbendor/library/intake/$USER
+cp ~/papers/*.pdf /nfs/guille/eecs_research/soundbendor/library/intake/$USER/
 ```
 
 ## Datasets
