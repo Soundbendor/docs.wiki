@@ -8,4 +8,5 @@ This wiki contains technical documentation for Soundbendor Lab.
   - [[Storage and Workflow|HPC-Storage-and-Workflow]]
   - [[Troubleshooting and Tips|HPC-Troubleshooting]]
 - [[Requesting papers, datasets and models|Requesting-Papers-Datasets-and-Models]]
+  - [[Datasets available on the lab drive|Datasets-Available]]
 - [[Zotero Best Practices|Zotero-Best-Practices]]
