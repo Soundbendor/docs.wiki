@@ -1,12 +1,13 @@
-# Requesting papers, datasets and models (`sb-request`)
+# Requesting papers, datasets, models and tools (`sb-request`)
 
-The lab keeps one shared, checked copy of the papers, datasets and pretrained models that many projects use:
+The lab keeps one shared, checked copy of the papers, datasets, pretrained models and tools that many projects use:
 
 | Collection | Where | What's in it |
 | --- | --- | --- |
 | Paper library | `/nfs/guille/eecs_research/soundbendor/library/` | PDFs + clean BibTeX, one folder per topic |
 | Datasets | `/nfs/guille/eecs_research/soundbendor/datasets/` | original datasets, one folder per category |
 | Models | `/nfs/guille/eecs_research/soundbendor/models/` | Hugging Face and PyTorch model caches, plus other weights |
+| Tools | `/nfs/guille/eecs_research/soundbendor/tools/` | programs and soundfonts installed once for the lab |
 
 These folders are **read-only** for lab members: you can read and copy everything, but you can't change it. That way
 one accidental edit can't silently break everyone else's experiments. To add something, you **file a request** with
@@ -14,7 +15,7 @@ one accidental edit can't silently break everyone else's experiments. To add som
 When you file a request, `sb-request` tells you whether the steward is watching (usually picked up
 within minutes) or whether the request will wait for the next daily run.
 
-**Need it right away?** Add `--now` to any request (paper, dataset or model). It is handled ahead of other requests.
+**Need it right away?** Add `--now` to any request (paper, dataset, model or tool). It is handled ahead of other requests.
 Please use it only when you're about to read or use the item. It can't speed up a paywalled paper, a large download,
 a gated model, or a human-subjects approval.
 
@@ -26,6 +27,7 @@ a gated model, or a human-subjects approval.
 - [Dropping PDFs into intake](#dropping-pdfs-into-intake)
 - [Datasets](#datasets)
 - [Models](#models)
+- [Tools](#tools)
 - [Checking on a request](#checking-on-a-request)
 - [FAQ](#faq)
 
@@ -59,6 +61,9 @@ sb-request dataset https://zenodo.org/records/1234567 --name "GuitarSet 1.1" --l
 
 # a model from Hugging Face
 sb-request model Qwen/Qwen3-8B --purpose "lyrics emotion tagging for my thesis"
+
+# a shared program
+sb-request tool fluidsynth --purpose "render MIDI for my thesis"
 
 # what happened to my requests?
 sb-request status
@@ -205,6 +210,25 @@ sb-request model openai/whisper-large-v3-turbo --needed-by 2027-01-15 --purpose 
 sb-request model https://zenodo.org/records/1234567 --purpose "pretrained beat tracker"
 ```
 
+## Tools
+
+```
+sb-request tool <name | URL> --purpose "what it's for" [--version V] [--needed-by DATE] [--now] [--dry-run]
+```
+
+Use this for software that is awkward to install in every project, such as renderers, score recognition programs
+and soundfonts. Ordinary Python packages belong in your own environment.
+
+To use an installed tool, point your project at its path and don't copy it. For example:
+
+```bash
+/nfs/guille/eecs_research/soundbendor/tools/envs/fluidsynth-2.6.3/bin/fluidsynth --version
+```
+
+Each tool has a folder under `tools/` with a README on how to test and use it. The full list with versions and
+paths is in `tools/REGISTRY.tsv`, and the [tool list](https://github.com/Soundbendor/docs/blob/main/inventory/tools.md)
+gives an overview.
+
 ## Checking on a request
 
 ```bash
@@ -232,6 +256,6 @@ in `--note`.
 
 **Who sees my request?** The stewards and the lab. Requests record your username and the time.
 
-**Something's wrong with a paper, dataset or model in the collection** (wrong PDF, bad labels, a broken file).
+**Something's wrong with a paper, dataset, model or tool in the collection** (wrong PDF, bad labels, a broken file).
 Tell Patrick, or file a request with a `--note` describing the problem. Please don't work around it silently:
 others are probably using the same copy.

@@ -16,6 +16,7 @@ Keep anything you can't recreate in Git, on the lab share, or on your own machin
 - **Datasets:** `/nfs/guille/eecs_research/soundbendor/datasets/<category>/<name>/`. Read-only originals. Copy what you need to your folder, and don't write into `datasets/`. To add or request one, use [sb-request](Requesting-Papers-Datasets-and-Models). The [dataset list](https://github.com/Soundbendor/docs/blob/main/inventory/datasets.md) shows what's there.
 - **Models:** `/nfs/guille/eecs_research/soundbendor/models/`. See the [model list](https://github.com/Soundbendor/docs/blob/main/inventory/models.md). Set `HF_HOME=/nfs/guille/eecs_research/soundbendor/models/hf` and `TORCH_HOME=/nfs/guille/eecs_research/soundbendor/models/torch` so downloads are shared and not duplicated in your folder.
 - **Papers:** `/nfs/guille/eecs_research/soundbendor/library/`, requested through sb-request.
+- **Tools:** `/nfs/guille/eecs_research/soundbendor/tools/`. Programs and soundfonts installed once for the lab, such as FluidSynth. Point your project at the installed path instead of copying it. See the [tool list](https://github.com/Soundbendor/docs/blob/main/inventory/tools.md).
 
 ## Sharing files with the lab (group permissions)
 Every lab member is in the Unix group `soundbendor`. Folders on the lab share are set so new files in them belong to that group. Whether your lab-mates can then open or edit your files depends on your **umask**, the default permission mask for files you create.
@@ -35,7 +36,7 @@ Every lab member is in the Unix group `soundbendor`. Folders on the lab share ar
    The capital `X` adds execute only to folders and files that already run, which is what you want.
 5. Check the result with `ls -l`: the group column should read `soundbendor` and the permissions should look like `-rw-rw----` for files.
 
-For private work, use `chmod -R go-rwx folder`. Shared datasets, models, and the library are read-only for the group on purpose, so don't try to change their permissions. Request changes through sb-request.
+For private work, use `chmod -R go-rwx folder`. Shared datasets, models, tools, and the library are read-only for the group on purpose, so don't try to change their permissions. Request changes through sb-request.
 
 ## See what is using space
 ```
