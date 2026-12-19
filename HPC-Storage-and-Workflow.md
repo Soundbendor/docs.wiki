@@ -36,6 +36,11 @@ Every lab member is in the Unix group `soundbendor`. Folders on the lab share ar
    The capital `X` adds execute only to folders and files that already run, which is what you want.
 5. Check the result with `ls -l`: the group column should read `soundbendor` and the permissions should look like `-rw-rw----` for files.
 
+**Gotchas when moving or copying files into the lab share.** The group only applies to files created inside the lab share, and some commands carry the old group along:
+- `mv` keeps the file's old group and mode when it stays on the same filesystem, so a file moved in from your home folder keeps your personal group. Run `chgrp -R soundbendor` and `chmod -R g+rwX` on it afterward.
+- `rsync -a`, `tar -x` (as a normal user it keeps the stored modes) and `cp -p` copy the source's group and mode too. Use plain `cp -r`, or `rsync -rlt --no-g --no-p`, so the new files take the folder's group and your umask.
+- Group `soundbendor` only means something inside the lab share. Files in your home folder or on scratch are not shared with the lab by it.
+
 For private work, use `chmod -R go-rwx folder`. Shared datasets, models, tools, and the library are read-only for the group on purpose, so don't try to change their permissions. Request changes through sb-request.
 
 ## See what is using space
